@@ -76,7 +76,9 @@ agent-auditor demo
 candidate and a bad one) and opens it in your browser. Nothing is saved. Prefer to look first? Open the
 [hosted live demo](https://arathis1.github.io/agent-auditor/demo/).
 
-To run it for real with your own database, use `agent-auditor serve`. To work on the code, install from source:
+To run it for real with your own database, use `agent-auditor serve`.
+See [local port troubleshooting](docs/reference.md#troubleshoot-a-local-port-conflict) if the default port is busy.
+To work on the code, install from source:
 
 ```bash
 git clone https://github.com/ArathiS1/agent-auditor

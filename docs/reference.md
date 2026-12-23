@@ -36,6 +36,38 @@ LangGraph support is optional: `pip install -e ".[dev,langgraph]"`.
 **Docker (API + worker + PostgreSQL):** `cp .env.example .env`, set the two secrets, `docker compose up --build`.
 See [docs/deployment.md](deployment.md) and [docs/architecture.md](architecture.md).
 
+## Troubleshoot a local port conflict
+
+If `agent-auditor serve` reports “address already in use” (including WinError
+10048), check which local process owns the port. The examples below check port
+8000, the Auditor default.
+
+On Windows, run this in PowerShell:
+
+```powershell
+Get-NetTCPConnection -LocalPort 8000 -State Listen
+# Use Get-Process -Id with the OwningProcess value to identify the listener.
+```
+
+On macOS or Linux:
+
+```sh
+lsof -nP -iTCP:8000 -sTCP:LISTEN
+# Linux alternative: ss -ltnp 'sport = :8000'
+```
+
+If you want to keep the other service running, choose an unused port:
+
+```sh
+agent-auditor serve --port 8002
+```
+
+Open `http://127.0.0.1:8002/docs` and confirm that the page identifies itself
+as the Agent Auditor API. Use the same port in your SDK base URL, dashboard
+URL and any `agent-auditor import-otlp ... --url http://127.0.0.1:8002` command.
+A 404 or 401 on the old port can come from the other service. Confirm the
+server and port before changing your API key or client configuration.
+
 ## Dashboard
 
 Open `http://127.0.0.1:8000/dashboard` (`run-all.ps1` opens it already signed in via `#key=`; the key is kept for that tab
